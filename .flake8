@@ -1,0 +1,5 @@
+[flake8]
+max-line-length = 100
+extend-exclude = .venv,.git,.mypy_cache,.ruff_cache,build,dist,outputs,real-world
+# Ruff's formatter follows PEP 8's spacing for slices with expressions.
+extend-ignore = E203

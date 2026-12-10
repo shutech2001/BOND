@@ -1,7 +1,7 @@
 [project]
 name = "bond-experiments"
 version = "0.1.0"
-description = ""
+description = "BOND inference for external-data borrowing and manuscript experiments"
 authors = [
     {name = "Shu Tamano"}
 ]
@@ -11,9 +11,40 @@ dependencies = [
     "numpy (>=2.4.2,<3.0.0)",
     "matplotlib (>=3.10.8,<4.0.0)",
     "scipy (>=1.17.0,<2.0.0)",
-    "pyreadstat (>=1.3.3,<2.0.0)",
+    "pypdf (>=7.3.1,<8.0.0)",
 ]
 
+[tool.poetry]
+packages = [
+    { include = "bond.py", from = "src" },
+    { include = "bond_study", from = "src" },
+    { include = "experiments" },
+]
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.17.6"
+mypy = "^2.4.1"
+flake8 = "^7.5.0"
+scipy-stubs = ">=1.17.0,<1.17.1"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["src", "."]
+extend-exclude = ["outputs", "real-world"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+
+[tool.mypy]
+python_version = "3.13"
+files = ["src", "experiments", "tests"]
+mypy_path = "src"
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_unused_configs = true
+no_implicit_optional = true
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
