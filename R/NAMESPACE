@@ -1,0 +1,8 @@
+useDynLib(bond, .registration = TRUE, .fixes = "C_")
+export(bond)
+export(plan_bond)
+importFrom(stats,coef,confint)
+S3method(coef,bond_fit)
+S3method(confint,bond_fit)
+S3method(print,bond_fit)
+S3method(print,bond_plan)

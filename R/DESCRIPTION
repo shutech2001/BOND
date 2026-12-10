@@ -1,0 +1,16 @@
+Package: bond
+Type: Package
+Title: Bias-Aware Borrowing from External Trial Data
+Version: 0.1.0
+Authors@R: person("Shu", "Tamano", email = "tamano-shu212@g.ecc.u-tokyo.ac.jp",
+    role = c("aut", "cre", "cph"))
+Description: Choose borrowing weights for external trial groups using bounds on
+    the discrepancy between their means and the concurrent arm means. Estimate
+    treatment contrasts with a bias-aware Wald test and confidence interval for
+    binary and continuous outcomes. Implements the BOND method described in
+    "Error-Controlled Borrowing from External Data Using Wasserstein Ambiguity
+    Sets" <doi:10.48550/arXiv.2602.20503>.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports: stats
+NeedsCompilation: yes
